@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaPlan — Storyboard & Kalender Konten Instagram</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ig: {
+              purple: '#833AB4',
+              pink: '#E1306C',
+              orange: '#F77737',
+              yellow: '#FCAF45',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom scrollbar untuk tampilan modern */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.7); }
+    .ig-gradient {
+      background: linear-gradient(135deg, #833AB4 0%, #E1306C 55%, #F77737 100%);
+    }
+    .ig-gradient-subtle {
+      background: linear-gradient(135deg, rgba(131,58,180,0.12) 0%, rgba(225,48,108,0.12) 55%, rgba(247,119,55,0.12) 100%);
+    }
+    .ig-text-gradient {
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 55%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl ig-gradient flex items-center justify-center shadow-lg shadow-pink-500/20 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none">
+            InstaPlan <span class="ig-text-gradient font-extrabold">Studio</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Storyboard & Kalender Konten • Siap Netlify</p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- IG Connection Badge -->
+        <button id="btnOpenIgModal" onclick="switchTab('instagram')" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 hover:border-pink-400 transition">
+          <span id="headerIgDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="headerIgText">@brandkamu.id</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" onclick="toggleTheme()" title="Ganti Tema Gelap/Terang" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg id="iconSun" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="iconMoon" class="w-4 h-4 text-slate-600 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Create New Content Button -->
+        <button onclick="openEditor(null)" class="ig-gradient text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-xl shadow-md shadow-pink-500/20 hover:opacity-95 active:scale-95 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+          <span class="hidden xs:inline">Buat Konten</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Tab Navigation -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto border-t border-slate-100 dark:border-slate-900">
+      <button onclick="switchTab('calendar')" data-tab="calendar" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-pink-500 text-pink-600 dark:text-pink-400 whitespace-nowrap transition">
+        Kalender Konten
+      </button>
+      <button onclick="switchTab('generator')" data-tab="generator" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap transition">
+        Generator Caption & Hook
+      </button>
+      <button onclick="switchTab('instagram')" data-tab="instagram" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap transition">
+        Koneksi Instagram
+      </button>
+      <button onclick="switchTab('analytics')" data-tab="analytics" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap transition">
+        Dashboard & Data JSON
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ================= TAB 1: KALENDER KONTEN ================= -->
+    <section id="tab-calendar" class="space-y-5">
+      <!-- KPI Mini Bar -->
+      <div id="miniStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+      <!-- Toolbar: View Switcher & Filters -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5">
+        <!-- Month/Week Navigation -->
+        <div class="flex items-center justify-between md:justify-start gap-2">
+          <div class="flex items-center gap-1">
+            <button onclick="navigateCalendar(-1)" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" title="Sebelumnya">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>
+            </button>
+            <button onclick="goToday()" class="px-3 py-1.5 text-xs font-semibold rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">
+              Hari Ini
+            </button>
+            <button onclick="navigateCalendar(1)" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" title="Berikutnya">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+          </div>
+          <h2 id="calendarTitle" class="text-sm sm:text-base font-bold ml-1 sm:ml-2"></h2>
+        </div>
+
+        <!-- Filters & Mode Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="filterFormat" onchange="renderCalendar()" class="text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500">
+            <option value="all">Semua Format</option>
+            <option value="Reels">Reels</option>
+            <option value="Carousel">Carousel</option>
+            <option value="Story">Story</option>
+          </select>
+
+          <select id="filterStatus" onchange="renderCalendar()" class="text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500">
+            <option value="all">Semua Status</option>
+            <option value="Draft">Draft</option>
+            <option value="Review">Review</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Published">Published</option>
+          </select>
+
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="btnViewMonth" onclick="setCalendarView('month')" class="px-3 py-1 text-xs font-semibold rounded-lg transition bg-white dark:bg-slate-900 shadow-sm text-pink-600 dark:text-pink-400">Bulanan</button>
+            <button id="btnViewWeek" onclick="setCalendarView('week')" class="px-3 py-1 text-xs font-semibold rounded-lg transition text-slate-500 dark:text-slate-400">Mingguan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400 px-1">
+        <span class="font-semibold text-slate-700 dark:text-slate-300">Format:</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>Reels</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>Carousel</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span>Story</span>
+        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+        <span class="font-semibold text-slate-700 dark:text-slate-300">Klik kartu konten untuk membuka Editor Storyboard.</span>
+      </div>
+
+      <!-- Calendar Grid Container -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <div class="min-w-[720px]">
+            <div class="grid grid-cols-7 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-center py-2.5">
+              <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+            </div>
+            <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200 dark:divide-slate-800"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB BARU: GENERATOR CAPTION SEO & HOOK ================= -->
+    <section id="tab-generator" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input Form -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ig-gradient"></span>
+                Generator Caption SEO & Hook
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">100% lokal di browser tanpa API key. Langsung siap pakai untuk Instagram.</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shrink-0">Gratis & Lokal</span>
+          </div>
+
+          <div id="genActiveContextBanner" class="hidden p-3 rounded-xl bg-pink-500/10 border border-pink-500/30 text-xs text-pink-700 dark:text-pink-300 flex items-center justify-between gap-2">
+            <span>Terhubung ke konten: <strong id="genActiveContextTitle"></strong></span>
+            <button type="button" onclick="clearGeneratorContext()" class="underline text-[11px] shrink-0">Lepas</button>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Topik / Produk</label>
+              <input id="genTopic" type="text" placeholder="Contoh: Template Kalender Konten Instagram" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Target Audiens</label>
+              <input id="genAudience" type="text" placeholder="Contoh: UMKM, kreator pemula, affiliate" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Keyword SEO Utama <span class="font-normal text-slate-400">(pisahkan koma)</span></label>
+              <input id="genKeywords" type="text" placeholder="kalender konten, reels instagram, tips jualan" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Gaya Bahasa</label>
+                <select id="genTone" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                  <option value="Edukasi">Edukasi</option>
+                  <option value="Storytelling">Storytelling</option>
+                  <option value="Jualan/Affiliate">Jualan / Affiliate</option>
+                  <option value="Listicle">Listicle</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Format Konten</label>
+                <select id="genFormat" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                  <option value="Reels">Reels</option>
+                  <option value="Carousel">Carousel</option>
+                  <option value="Story">Story</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">CTA Keyword DM Otomatis</label>
+              <input id="genCtaKeyword" type="text" placeholder="MAU / PANDUAN / TEMPLATE" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500 uppercase" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <button type="button" onclick="generateSeoContent(true)" class="flex-1 ig-gradient text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-pink-500/20 hover:opacity-95 active:scale-95 transition">
+              Generate Caption & Hook
+            </button>
+            <button type="button" onclick="generateSeoContent(false)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Acak Variasi
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- 3 Hook Options -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold">3 Opsi Hook 3 Detik Pertama</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilih satu untuk langsung dimasukkan ke Scene 1 storyboard.</p>
+              </div>
+              <button type="button" onclick="generateSeoContent(false)" class="text-[11px] font-semibold text-pink-600 dark:text-pink-400 hover:underline">Generate Ulang</button>
+            </div>
+            <div id="genHooksContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- Caption SEO Output -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold">Caption SEO Terstruktur</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Kata kunci ditempatkan alami di 2 baris awal sebelum <code>...more</code>.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="copyGeneratedCaption()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                  Salin Caption
+                </button>
+                <button type="button" onclick="applyGeneratorToStoryboard()" class="ig-gradient text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-sm hover:opacity-95 transition">
+                  Terapkan ke Storyboard
+                </button>
+              </div>
+            </div>
+
+            <textarea id="genCaptionOutput" rows="11" class="w-full p-4 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500 leading-relaxed font-sans" placeholder="Klik 'Generate Caption & Hook' untuk melihat hasil..."></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span id="genCharCount">0 karakter</span>
+              <span id="genHashtagPreview" class="text-purple-500 dark:text-purple-400 font-medium truncate max-w-full"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: KONEKSI INSTAGRAM ================= -->
+    <section id="tab-instagram" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Account Connection Card -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl ig-gradient flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-pink-500/20 shrink-0">
+                IG
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 id="igProfileHandle" class="text-lg font-bold">@brandkamu.id</h2>
+                  <span id="igOauthBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                    OAuth Terhubung (Simulasi)
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Instagram Graph API v21.0 • Token berlaku hingga <span id="igTokenExpiry" class="font-medium text-slate-700 dark:text-slate-300"></span></p>
+              </div>
+            </div>
+            <button id="btnToggleOauth" onclick="toggleOauthConnection()" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0">
+              Putuskan Koneksi
+            </button>
+          </div>
+
+          <hr class="border-slate-200 dark:border-slate-800" />
+
+          <!-- Config Toggles -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-start justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold">Akun Bisnis / Kreator</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Wajib aktif untuk menarik Insights dan jadwal Auto-Publish.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+                <input id="toggleBusiness" type="checkbox" checked onchange="saveIgSettings()" class="sr-only peer" />
+                <div class="w-10 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-pink-500 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              </label>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-start justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold">Webhook DM Automation</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Aktifkan pemicu kata kunci komentar ke DM otomatis.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+                <input id="toggleDmWebhook" type="checkbox" checked onchange="saveIgSettings()" class="sr-only peer" />
+                <div class="w-10 h-5 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-purple-500 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Publish Mode Selection -->
+          <div class="space-y-3">
+            <label class="text-sm font-semibold block">Mode Publikasi Default</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="publishMode" value="auto" onchange="saveIgSettings()" class="sr-only peer" checked />
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 peer-checked:border-pink-500 peer-checked:bg-pink-500/5 transition">
+                  <p class="text-sm font-semibold">Auto-Publish (Graph API)</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cocok untuk Reels tanpa audio berlisensi & Carousel terjadwal otomatis.</p>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="publishMode" value="assisted" onchange="saveIgSettings()" class="sr-only peer" />
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 peer-checked:border-purple-500 peer-checked:bg-purple-500/5 transition">
+                  <p class="text-sm font-semibold">Assisted Publish (Pengingat)</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cocok untuk Story interaktif & Reels dengan audio tren di aplikasi IG.</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Simulation Actions -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="simulatePublishScheduled()" class="ig-gradient text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-pink-500/20 hover:opacity-95 active:scale-95 transition">
+              Simulasi Publish Konten "Scheduled"
+            </button>
+            <button onclick="simulateSyncInsights()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-purple-500/40 text-purple-600 dark:text-purple-400 bg-purple-500/10 hover:bg-purple-500/20 transition">
+              Simulasi Sync Insights
+            </button>
+            <button onclick="refreshMockToken()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Perbarui Token OAuth
+            </button>
+          </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold">Log Sinkronisasi & API</h3>
+            <button onclick="clearLogs()" class="text-[11px] font-medium text-slate-500 hover:text-pink-500 transition">Bersihkan</button>
+          </div>
+          <div id="activityLogList" class="space-y-2.5 overflow-y-auto max-h-[380px] pr-1 flex-1 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: DASHBOARD & DATA JSON ================= -->
+    <section id="tab-analytics" class="hidden space-y-6">
+      <!-- Metric Cards -->
+      <div id="dashboardMetrics" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+
+      <!-- Content Performance Table -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">Performa per Konten</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Ringkasan metrik lokal. Gunakan tombol "Simulasi Sync Insights" untuk memperbarui angka.</p>
+          </div>
+          <button onclick="simulateSyncInsights()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/30 hover:bg-pink-500/20 transition self-start sm:self-auto">
+            Sync Ulang Metrik
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[680px]">
+            <thead class="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">
+              <tr>
+                <th class="px-5 py-3">Konten</th>
+                <th class="px-4 py-3">Format</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Views</th>
+                <th class="px-4 py-3 text-right">Reach</th>
+                <th class="px-4 py-3 text-right">Saves</th>
+                <th class="px-4 py-3 text-right">Shares</th>
+                <th class="px-4 py-3 text-right">DM Triggers</th>
+              </tr>
+            </thead>
+            <tbody id="performanceTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Export / Import JSON Panel -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-sm font-bold">Export / Import Data JSON (LocalStorage)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Simpan cadangan kalender, storyboard, dan pengaturan koneksi Instagram, atau muat ulang dari file JSON untuk pengujian di perangkat lain.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="exportJson()" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Export JSON
+          </button>
+          <label class="px-4 py-2 rounded-xl text-xs font-semibold ig-gradient text-white cursor-pointer hover:opacity-95 transition">
+            Import JSON
+            <input type="file" accept=".json,application/json" onchange="importJson(event)" class="hidden" />
+          </label>
+          <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl text-xs font-semibold border border-red-500/30 text-red-500 hover:bg-red-500/10 transition">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-[11px] text-slate-500 dark:text-slate-400">
+    InstaPlan Studio — Penyimpanan lokal di browser (<code class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800">localStorage</code>). Siap di-deploy ke Netlify sebagai situs statis.
+  </footer>
+
+  <!-- ================= MODAL EDITOR STORYBOARD ================= -->
+  <div id="editorModal" class="fixed inset-0 z-40 hidden">
+    <!-- Backdrop -->
+    <div onclick="closeEditor()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+    <!-- Modal Sheet -->
+    <div class="absolute inset-y-0 right-0 w-full max-w-2xl bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h2 id="editorTitle" class="text-base font-bold">Edit Konten & Storyboard</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Atur detail jadwal, scene visual, caption, dan funnel DM.</p>
+        </div>
+        <button onclick="closeEditor()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <input type="hidden" id="editId" />
+
+        <!-- Basic Metadata -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold mb-1.5">Judul Konten</label>
+            <input id="editTitle" type="text" placeholder="Contoh: 3 Kesalahan Pemula Saat Bikin Reels" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Tanggal Tayang</label>
+            <input id="editDate" type="date" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Format Konten</label>
+            <select id="editFormat" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500">
+              <option value="Reels">Reels (9:16)</option>
+              <option value="Carousel">Carousel (4:5)</option>
+              <option value="Story">Story (9:16)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Status Alur Kerja</label>
+            <select id="editStatus" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500">
+              <option value="Draft">Draft</option>
+              <option value="Review">Review</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Published">Published</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">CTA Keyword DM</label>
+            <input id="editKeyword" type="text" placeholder="Contoh: PANDUAN" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500 uppercase" />
+          </div>
+        </div>
+
+        <!-- Caption & UTM -->
+        <div class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-semibold">Caption Instagram</label>
+              <button type="button" onclick="openGeneratorFromEditor()" class="text-[11px] font-semibold text-pink-600 dark:text-pink-400 hover:underline flex items-center gap-1">
+                <span>✨ Auto-Generate Caption SEO & Hook</span>
+              </button>
+            </div>
+            <textarea id="editCaption" rows="3" placeholder="Tulis hook, isi utama, dan ajakan bertindak..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">UTM Link (Tracking)</label>
+            <input id="editUtm" type="url" placeholder="https://domainkamu.id/?utm_source=instagram&utm_medium=reels" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-pink-500 font-mono" />
+          </div>
+        </div>
+
+        <!-- Storyboard Scenes Section -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold">Storyboard per Scene</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Urutkan alur visual, teks overlay, dan audio/hook.</p>
+            </div>
+            <button type="button" onclick="addScene()" class="px-3 py-1.5 text-xs font-semibold rounded-xl ig-gradient-subtle text-pink-600 dark:text-pink-400 border border-pink-500/30 hover:opacity-90 transition">
+              + Tambah Scene
+            </button>
+          </div>
+          <div id="scenesContainer" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50 dark:bg-slate-950/60">
+        <button id="btnDeleteContent" type="button" onclick="deleteCurrentContent()" class="px-3.5 py-2 text-xs font-semibold rounded-xl text-red-500 hover:bg-red-500/10 transition hidden">
+          Hapus Konten
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeEditor()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Batal
+          </button>
+          <button type="button" onclick="saveEditor()" class="ig-gradient text-white px-5 py-2 text-xs font-semibold rounded-xl shadow-md shadow-pink-500/20 hover:opacity-95 transition">
+            Simpan Konten
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // ---------- KONSTANTA & KUNCI PENYIMPANAN ----------
+    const STORAGE_KEY = 'instaplan_studio_v1';
+    const MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+    // State Aplikasi
+    let appState = {
+      theme: 'dark',
+      calendarView: 'month', // 'month' | 'week'
+      cursorDate: new Date().toISOString().slice(0, 10),
+      ig: {
+        connected: true,
+        handle: '@brandkamu.id',
+        isBusiness: true,
+        dmWebhook: true,
+        publishMode: 'auto', // 'auto' | 'assisted'
+        tokenExpiry: getFutureDateStr(45),
+      },
+      logs: [],
+      contents: []
+    };
+
+    // Scene sementara saat modal editor dibuka
+    let draftScenes = [];
+
+    // ---------- HELPER TANGGAL ----------
+    function getFutureDateStr(daysOffset) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function formatDateIndo(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${d} ${MONTH_NAMES[m - 1]} ${y}`;
+    }
+
+    // ---------- DATA DEMO AWAL ----------
+    function buildDemoContents() {
+      const today = new Date();
+      const offsetDate = (offset) => {
+        const d = new Date(today);
+        d.setDate(d.getDate() + offset);
+        return d.toISOString().slice(0, 10);
+      };
+
+      return [
+        {
+          id: 'cnt-1',
+          title: '3 Kesalahan Bikin Reels',
+          date: offsetDate(-2),
+          format: 'Reels',
+          status: 'Published',
+          keyword: 'CHECKLIST',
+          caption: 'Jangan buru-buru posting sebelum cek 3 detik pertama ini! Komen "CHECKLIST" biar aku kirim panduannya via DM.',
+          utm: 'https://brandkamu.id/reels-guide?utm_source=instagram&utm_medium=reels',
+          metrics: { views: 18420, reach: 12900, saves: 640, shares: 312, dmTriggers: 89 },
+          scenes: [
+            { id: 's-1', duration: '3 dtk', visual: 'Close-up wajah + ekspresi heran', overlay: 'STOP posting Reels kayak gini!', audio: 'Trending upbeat sound / VO tegas' },
+            { id: 's-2', duration: '10 dtk', visual: 'Screen recording perbandingan hook', overlay: '1. Tanpa hook visual di 3 dtk pertama', audio: 'VO cepat + SFX whoosh' },
+            { id: 's-3', duration: '7 dtk', visual: 'Talking head + panah ke bawah', overlay: 'Komen CHECKLIST buat template gratis', audio: 'VO CTA + musik fade out' }
+          ]
+        },
+        {
+          id: 'cnt-2',
+          title: 'Framework Konten 1 Minggu',
+          date: offsetDate(0),
+          format: 'Carousel',
+          status: 'Scheduled',
+          keyword: 'TEMPLATE',
+          caption: 'Simpan postingan ini biar nggak bingung lagi mau bikin konten apa minggu depan. Slide 7 ada bonus template!',
+          utm: 'https://brandkamu.id/kalender?utm_source=instagram&utm_medium=carousel',
+          metrics: { views: 0, reach: 0, saves: 0, shares: 0, dmTriggers: 0 },
+          scenes: [
+            { id: 's-4', duration: 'Slide 1', visual: 'Cover kontras ungu-pink minimalis', overlay: 'Cara Bikin Konten 7 Hari dalam 1 Jam', audio: 'Tidak ada (Carousel)' },
+            { id: 's-5', duration: 'Slide 2-5', visual: 'Diagram alur 4 pilar konten', overlay: 'Edukasi • Bukti • Cerita • Penawaran', audio: 'Tidak ada' },
+            { id: 's-6', duration: 'Slide 6', visual: 'Call to Action simpan & komen', overlay: 'Komen TEMPLATE untuk link Notion', audio: 'Tidak ada' }
+          ]
+        },
+        {
+          id: 'cnt-3',
+          title: 'Behind the Scenes & Polling',
+          date: offsetDate(2),
+          format: 'Story',
+          status: 'Review',
+          keyword: 'MAU',
+          caption: 'Lagi nyiapin fitur baru buat kalian. Pilih mana yang paling dibutuhin duluan?',
+          utm: 'https://brandkamu.id/beta?utm_source=instagram&utm_medium=story',
+          metrics: { views: 0, reach: 0, saves: 0, shares: 0, dmTriggers: 0 },
+          scenes: [
+            { id: 's-7', duration: 'Frame 1', visual: 'Foto layar kerja / sketsa', overlay: 'Sneak peek update minggu ini!', audio: 'Musik lo-fi pelan' },
+            { id: 's-8', duration: 'Frame 2', visual: 'Stiker Polling 2 opsi', overlay: 'Template Reels vs Kalender Auto?', audio: 'Tanpa audio' }
+          ]
+        },
+        {
+          id: 'cnt-4',
+          title: 'Studi Kasus Kenaikan Saves',
+          date: offsetDate(5),
+          format: 'Reels',
+          status: 'Draft',
+          keyword: 'KASUS',
+          caption: 'Dari 20 saves jadi 500+ saves cuma gara-gara ganti 1 struktur slide ini.',
+          utm: 'https://brandkamu.id/case-study?utm_source=instagram&utm_medium=reels',
+          metrics: { views: 0, reach: 0, saves: 0, shares: 0, dmTriggers: 0 },
+          scenes: [
+            { id: 's-9', duration: '4 dtk', visual: 'Grafik naik di layar HP', overlay: 'Rahasia 500+ Saves dalam 48 jam', audio: 'Hook VO + beat drop' }
+          ]
+        }
+      ];
+    }
+
+    // ---------- LOAD & SAVE LOCALSTORAGE ----------
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        } else {
+          appState.contents = buildDemoContents();
+          appState.logs = [
+            { time: new Date().toLocaleTimeString('id-ID'), msg: 'Aplikasi diinisialisasi dengan data demo lokal.', type: 'info' },
+            { time: new Date().toLocaleTimeString('id-ID'), msg: 'Simulasi OAuth Instagram terhubung (@brandkamu.id).', type: 'success' }
+          ];
+          saveState();
+        }
+      } catch (e) {
+        appState.contents = buildDemoContents();
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    // ---------- TEMA GELAP / TERANG ----------
+    function applyTheme() {
+      const html = document.documentElement;
+      if (appState.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    // ---------- TOAST NOTIFICATION ----------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'border-emerald-500/40 bg-emerald-950/90 text-emerald-200',
+        warning: 'border-amber-500/40 bg-amber-950/90 text-amber-200',
+        error: 'border-red-500/40 bg-red-950/90 text-red-200',
+        info: 'border-pink-500/40 bg-slate-900/95 text-slate-100'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function addLog(msg, type = 'info') {
+      appState.logs.unshift({
+        time: new Date().toLocaleTimeString('id-ID'),
+        msg,
+        type
+      });
+      if (appState.logs.length > 30) appState.logs.pop();
+      saveState();
+      renderLogs();
+    }
+
+    // ---------- NAVIGASI TAB ----------
+    function switchTab(tabName) {
+      ['calendar', 'generator', 'instagram', 'analytics'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-pink-500', active);
+        btn.classList.toggle('text-pink-600', active);
+        btn.classList.toggle('dark:text-pink-400', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+      });
+
+      if (tabName === 'calendar') renderCalendar();
+      if (tabName === 'generator') ensureGeneratorInitialized();
+      if (tabName === 'instagram') renderInstagramPanel();
+      if (tabName === 'analytics') renderDashboard();
+    }
+
+    // ---------- KALENDER KONTEN ----------
+    function setCalendarView(view) {
+      appState.calendarView = view;
+      saveState();
+      const btnM = document.getElementById('btnViewMonth');
+      const btnW = document.getElementById('btnViewWeek');
+      const activeCls = ['bg-white', 'dark:bg-slate-900', 'shadow-sm', 'text-pink-600', 'dark:text-pink-400'];
+      const idleCls = ['text-slate-500', 'dark:text-slate-400'];
+
+      if (view === 'month') {
+        btnM.classList.add(...activeCls); btnM.classList.remove(...idleCls);
+        btnW.classList.remove(...activeCls); btnW.classList.add(...idleCls);
+      } else {
+        btnW.classList.add(...activeCls); btnW.classList.remove(...idleCls);
+        btnM.classList.remove(...activeCls); btnM.classList.add(...idleCls);
+      }
+      renderCalendar();
+    }
+
+    function navigateCalendar(delta) {
+      const d = new Date(appState.cursorDate + 'T00:00:00');
+      if (appState.calendarView === 'month') {
+        d.setMonth(d.getMonth() + delta);
+      } else {
+        d.setDate(d.getDate() + delta * 7);
+      }
+      appState.cursorDate = d.toISOString().slice(0, 10);
+      saveState();
+      renderCalendar();
+    }
+
+    function goToday() {
+      appState.cursorDate = new Date().toISOString().slice(0, 10);
+      saveState();
+      renderCalendar();
+    }
+
+    function getFormatBadgeStyle(format) {
+      if (format === 'Reels') return 'bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-500/30';
+      if (format === 'Carousel') return 'bg-pink-500/15 text-pink-600 dark:text-pink-300 border-pink-500/30';
+      return 'bg-orange-500/15 text-orange-600 dark:text-orange-300 border-orange-500/30';
+    }
+
+    function getStatusDot(status) {
+      if (status === 'Published') return 'bg-emerald-500';
+      if (status === 'Scheduled') return 'bg-blue-500';
+      if (status === 'Review') return 'bg-amber-500';
+      return 'bg-slate-400';
+    }
+
+    function renderMiniStats() {
+      const counts = { Draft: 0, Review: 0, Scheduled: 0, Published: 0 };
+      appState.contents.forEach(c => { counts[c.status] = (counts[c.status] || 0) + 1; });
+      const items = [
+        { label: 'Draft', val: counts.Draft, dot: 'bg-slate-400' },
+        { label: 'Review', val: counts.Review, dot: 'bg-amber-500' },
+        { label: 'Scheduled', val: counts.Scheduled, dot: 'bg-blue-500' },
+        { label: 'Published', val: counts.Published, dot: 'bg-emerald-500' },
+      ];
+      document.getElementById('miniStats').innerHTML = items.map(i => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full ${i.dot}"></span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${i.label}</span>
+          </div>
+          <span class="text-lg font-bold">${i.val}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderCalendar() {
+      renderMiniStats();
+      const grid = document.getElementById('calendarGrid');
+      const titleEl = document.getElementById('calendarTitle');
+      const formatFilter = document.getElementById('filterFormat').value;
+      const statusFilter = document.getElementById('filterStatus').value;
+
+      const cursor = new Date(appState.cursorDate + 'T00:00:00');
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      let dates = [];
+      if (appState.calendarView === 'month') {
+        titleEl.textContent = `${MONTH_NAMES[cursor.getMonth()]} ${cursor.getFullYear()}`;
+        const firstDay = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Senin = 0
+        const startDate = new Date(firstDay);
+        startDate.setDate(firstDay.getDate() - startOffset);
+        for (let i = 0; i < 42; i++) {
+          const d = new Date(startDate);
+          d.setDate(startDate.getDate() + i);
+          dates.push({ date: d, inMonth: d.getMonth() === cursor.getMonth() });
+        }
+      } else {
+        const startOffset = (cursor.getDay() + 6) % 7;
+        const startDate = new Date(cursor);
+        startDate.setDate(cursor.getDate() - startOffset);
+        const endDate = new Date(startDate);
+        endDate.setDate(startDate.getDate() + 6);
+        titleEl.textContent = `${startDate.getDate()} ${MONTH_NAMES[startDate.getMonth()].slice(0,3)} — ${endDate.getDate()} ${MONTH_NAMES[endDate.getMonth()].slice(0,3)} ${endDate.getFullYear()}`;
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(startDate);
+          d.setDate(startDate.getDate() + i);
+          dates.push({ date: d, inMonth: true });
+        }
+      }
+
+      const filtered = appState.contents.filter(c => {
+        if (formatFilter !== 'all' && c.format !== formatFilter) return false;
+        if (statusFilter !== 'all' && c.status !== statusFilter) return false;
+        return true;
+      });
+
+      const cellHeight = appState.calendarView === 'week' ? 'min-h-[260px]' : 'min-h-[115px]';
+
+      grid.innerHTML = dates.map(({ date, inMonth }) => {
+        const iso = date.toISOString().slice(0, 10);
+        const isToday = iso === todayStr;
+        const dayItems = filtered.filter(c => c.date === iso);
+
+        return `
+          <div class="${cellHeight} p-2 flex flex-col gap-1.5 ${inMonth ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/70 dark:bg-slate-950/50 opacity-60'}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold w-6 h-6 flex items-center justify-center rounded-full ${isToday ? 'ig-gradient text-white shadow-sm' : 'text-slate-700 dark:text-slate-300'}">${date.getDate()}</span>
+              <button onclick="openEditor(null, '${iso}')" title="Tambah konten tanggal ini" class="opacity-40 hover:opacity-100 text-slate-500 hover:text-pink-500 transition text-sm leading-none px-1">+</button>
+            </div>
+            <div class="flex flex-col gap-1.5 flex-1">
+              ${dayItems.map(item => `
+                <button onclick="openEditor('${item.id}')" class="w-full text-left p-2 rounded-xl border ${getFormatBadgeStyle(item.format)} hover:scale-[1.01] transition shadow-sm">
+                  <div class="flex items-center justify-between gap-1 mb-0.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wide">${item.format}</span>
+                    <span class="inline-flex items-center gap-1 text-[9px] font-medium">
+                      <span class="w-1.5 h-1.5 rounded-full ${getStatusDot(item.status)}"></span>${item.status}
+                    </span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug">${item.title}</p>
+                  <p class="text-[9px] text-slate-500 dark:text-slate-400 mt-1">${item.scenes.length} scene ${item.keyword ? '• DM: ' + item.keyword : ''}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------- EDITOR STORYBOARD MODAL ----------
+    function openEditor(id = null, presetDate = null) {
+      const modal = document.getElementById('editorModal');
+      const deleteBtn = document.getElementById('btnDeleteContent');
+      modal.classList.remove('hidden');
+
+      if (id) {
+        const item = appState.contents.find(c => c.id === id);
+        if (!item) return;
+        document.getElementById('editorTitle').textContent = 'Edit Konten & Storyboard';
+        document.getElementById('editId').value = item.id;
+        document.getElementById('editTitle').value = item.title;
+        document.getElementById('editDate').value = item.date;
+        document.getElementById('editFormat').value = item.format;
+        document.getElementById('editStatus').value = item.status;
+        document.getElementById('editKeyword').value = item.keyword || '';
+        document.getElementById('editCaption').value = item.caption || '';
+        document.getElementById('editUtm').value = item.utm || '';
+        draftScenes = JSON.parse(JSON.stringify(item.scenes || []));
+        deleteBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('editorTitle').textContent = 'Buat Konten Baru';
+        document.getElementById('editId').value = '';
+        document.getElementById('editTitle').value = '';
+        document.getElementById('editDate').value = presetDate || new Date().toISOString().slice(0, 10);
+        document.getElementById('editFormat').value = 'Reels';
+        document.getElementById('editStatus').value = 'Draft';
+        document.getElementById('editKeyword').value = '';
+        document.getElementById('editCaption').value = '';
+        document.getElementById('editUtm').value = 'https://brandkamu.id/?utm_source=instagram';
+        draftScenes = [
+          { id: 'sc-' + Date.now(), duration: '3 dtk', visual: '', overlay: '', audio: '' }
+        ];
+        deleteBtn.classList.add('hidden');
+      }
+      renderScenes();
+    }
+
+    function closeEditor() {
+      document.getElementById('editorModal').classList.add('hidden');
+    }
+
+    function renderScenes() {
+      const container = document.getElementById('scenesContainer');
+      if (draftScenes.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">Belum ada scene. Klik "+ Tambah Scene" untuk mulai menyusun storyboard.</div>`;
+        return;
+      }
+      container.innerHTML = draftScenes.map((sc, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-pink-600 dark:text-pink-400">Scene ${idx + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveScene(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 text-[10px] rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-30 hover:bg-slate-200 dark:hover:bg-slate-800">↑</button>
+              <button type="button" onclick="moveScene(${idx}, 1)" ${idx === draftScenes.length - 1 ? 'disabled' : ''} class="px-2 py-1 text-[10px] rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-30 hover:bg-slate-200 dark:hover:bg-slate-800">↓</button>
+              <button type="button" onclick="removeScene(${idx})" class="px-2 py-1 text-[10px] rounded-lg text-red-500 hover:bg-red-500/10">Hapus</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-medium text-slate-500 mb-1">Durasi / Slide</label>
+              <input type="text" value="${escapeAttr(sc.duration)}" oninput="updateSceneField(${idx}, 'duration', this.value)" placeholder="3 dtk / Slide 1" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-medium text-slate-500 mb-1">Visual / Deskripsi Shot</label>
+              <input type="text" value="${escapeAttr(sc.visual)}" oninput="updateSceneField(${idx}, 'visual', this.value)" placeholder="Close-up produk, B-roll..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-medium text-slate-500 mb-1">Teks Overlay</label>
+              <input type="text" value="${escapeAttr(sc.overlay)}" oninput="updateSceneField(${idx}, 'overlay', this.value)" placeholder="Teks besar di layar..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-medium text-slate-500 mb-1">Audio / Hook</label>
+              <input type="text" value="${escapeAttr(sc.audio)}" oninput="updateSceneField(${idx}, 'audio', this.value)" placeholder="VO / Sound tren" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function addScene() {
+      draftScenes.push({ id: 'sc-' + Date.now(), duration: '5 dtk', visual: '', overlay: '', audio: '' });
+      renderScenes();
+    }
+
+    function removeScene(idx) {
+      draftScenes.splice(idx, 1);
+      renderScenes();
+    }
+
+    function moveScene(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= draftScenes.length) return;
+      [draftScenes[idx], draftScenes[target]] = [draftScenes[target], draftScenes[idx]];
+      renderScenes();
+    }
+
+    function updateSceneField(idx, field, val) {
+      draftScenes[idx][field] = val;
+    }
+
+    function saveEditor() {
+      const id = document.getElementById('editId').value;
+      const title = document.getElementById('editTitle').value.trim();
+      const date = document.getElementById('editDate').value;
+      if (!title || !date) {
+        showToast('Judul dan tanggal tayang wajib diisi.', 'warning');
+        return;
+      }
+
+      const payload = {
+        id: id || 'cnt-' + Date.now(),
+        title,
+        date,
+        format: document.getElementById('editFormat').value,
+        status: document.getElementById('editStatus').value,
+        keyword: document.getElementById('editKeyword').value.trim().toUpperCase(),
+        caption: document.getElementById('editCaption').value.trim(),
+        utm: document.getElementById('editUtm').value.trim(),
+        scenes: draftScenes,
+        metrics: { views: 0, reach: 0, saves: 0, shares: 0, dmTriggers: 0 }
+      };
+
+      if (id) {
+        const idx = appState.contents.findIndex(c => c.id === id);
+        if (idx > -1) {
+          payload.metrics = appState.contents[idx].metrics || payload.metrics;
+          appState.contents[idx] = payload;
+        }
+        addLog(`Konten diperbarui: "${title}" (${payload.status}).`, 'info');
+        showToast('Konten berhasil diperbarui.', 'success');
+      } else {
+        appState.contents.push(payload);
+        addLog(`Konten baru dibuat: "${title}" untuk ${formatDateIndo(date)}.`, 'success');
+        showToast('Konten baru ditambahkan ke kalender.', 'success');
+      }
+
+      saveState();
+      closeEditor();
+      renderCalendar();
+      renderDashboard();
+    }
+
+    function deleteCurrentContent() {
+      const id = document.getElementById('editId').value;
+      if (!id) return;
+      const item = appState.contents.find(c => c.id === id);
+      appState.contents = appState.contents.filter(c => c.id !== id);
+      saveState();
+      addLog(`Konten dihapus: "${item ? item.title : id}".`, 'warning');
+      showToast('Konten telah dihapus.', 'info');
+      closeEditor();
+      renderCalendar();
+      renderDashboard();
+    }
+
+    // ---------- PANEL KONEKSI INSTAGRAM ----------
+    function renderInstagramPanel() {
+      const ig = appState.ig;
+      const badge = document.getElementById('igOauthBadge');
+      const btn = document.getElementById('btnToggleOauth');
+      const headerDot = document.getElementById('headerIgDot');
+      const headerText = document.getElementById('headerIgText');
+
+      document.getElementById('igProfileHandle').textContent = ig.handle;
+      document.getElementById('igTokenExpiry').textContent = formatDateIndo(ig.tokenExpiry);
+      document.getElementById('toggleBusiness').checked = ig.isBusiness;
+      document.getElementById('toggleDmWebhook').checked = ig.dmWebhook;
+      const radio = document.querySelector(`input[name="publishMode"][value="${ig.publishMode}"]`);
+      if (radio) radio.checked = true;
+
+      if (ig.connected) {
+        badge.textContent = 'OAuth Terhubung (Simulasi)';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
+        btn.textContent = 'Putuskan Koneksi';
+        headerDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        headerText.textContent = ig.handle;
+      } else {
+        badge.textContent = 'Terputus';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/15 text-red-500 border border-red-500/30';
+        btn.textContent = 'Hubungkan Ulang OAuth';
+        headerDot.className = 'w-2 h-2 rounded-full bg-red-500';
+        headerText.textContent = 'IG Terputus';
+      }
+      renderLogs();
+    }
+
+    function toggleOauthConnection() {
+      appState.ig.connected = !appState.ig.connected;
+      saveState();
+      renderInstagramPanel();
+      if (appState.ig.connected) {
+        addLog('OAuth Instagram terhubung kembali (simulasi sukses).', 'success');
+        showToast('Akun Instagram berhasil terhubung (simulasi).', 'success');
+      } else {
+        addLog('Koneksi OAuth Instagram diputuskan oleh pengguna.', 'warning');
+        showToast('Koneksi Instagram diputuskan.', 'warning');
+      }
+    }
+
+    function saveIgSettings() {
+      appState.ig.isBusiness = document.getElementById('toggleBusiness').checked;
+      appState.ig.dmWebhook = document.getElementById('toggleDmWebhook').checked;
+      const modeEl = document.querySelector('input[name="publishMode"]:checked');
+      if (modeEl) appState.ig.publishMode = modeEl.value;
+      saveState();
+      addLog(`Pengaturan diperbarui (Bisnis: ${appState.ig.isBusiness ? 'Ya' : 'Tidak'}, Mode: ${appState.ig.publishMode}).`, 'info');
+      showToast('Pengaturan Instagram disimpan.', 'info');
+    }
+
+    function refreshMockToken() {
+      appState.ig.tokenExpiry = getFutureDateStr(60);
+      saveState();
+      renderInstagramPanel();
+      addLog('Long-lived OAuth token diperbarui (+60 hari).', 'success');
+      showToast('Token OAuth berhasil diperbarui.', 'success');
+    }
+
+    function simulatePublishScheduled() {
+      if (!appState.ig.connected) {
+        showToast('Hubungkan akun Instagram terlebih dahulu.', 'error');
+        return;
+      }
+      const scheduled = appState.contents.filter(c => c.status === 'Scheduled');
+      if (scheduled.length === 0) {
+        showToast('Tidak ada konten berstatus "Scheduled" saat ini.', 'warning');
+        addLog('Simulasi publish dijalankan: 0 antrean Scheduled.', 'info');
+        return;
+      }
+      scheduled.forEach(c => {
+        c.status = 'Published';
+        if (c.metrics.views === 0) {
+          const base = 1200 + Math.floor(Math.random() * 4500);
+          c.metrics = {
+            views: base,
+            reach: Math.floor(base * 0.72),
+            saves: Math.floor(base * 0.04),
+            shares: Math.floor(base * 0.02),
+            dmTriggers: c.keyword ? Math.floor(base * 0.01) : 0
+          };
+        }
+      });
+      saveState();
+      renderCalendar();
+      renderDashboard();
+      addLog(`Simulasi Publish (${appState.ig.publishMode}): ${scheduled.length} konten berubah menjadi Published.`, 'success');
+      showToast(`${scheduled.length} konten Scheduled berhasil di-publish (simulasi)!`, 'success');
+    }
+
+    function simulateSyncInsights() {
+      if (!appState.ig.connected || !appState.ig.isBusiness) {
+        showToast('Pastikan OAuth terhubung & Akun Bisnis aktif.', 'warning');
+        return;
+      }
+      let updated = 0;
+      appState.contents.forEach(c => {
+        if (c.status === 'Published') {
+          c.metrics.views += Math.floor(Math.random() * 650) + 120;
+          c.metrics.reach += Math.floor(Math.random() * 450) + 80;
+          c.metrics.saves += Math.floor(Math.random() * 35) + 5;
+          c.metrics.shares += Math.floor(Math.random() * 18) + 2;
+          if (c.keyword) c.metrics.dmTriggers += Math.floor(Math.random() * 10) + 1;
+          updated++;
+        }
+      });
+      saveState();
+      renderDashboard();
+      addLog(`Insights Sync selesai: ${updated} konten Published diperbarui.`, 'success');
+      showToast(`Sync Insights berhasil untuk ${updated} konten.`, 'success');
+    }
+
+    function renderLogs() {
+      const container = document.getElementById('activityLogList');
+      if (appState.logs.length === 0) {
+        container.innerHTML = `<p class="text-slate-500 text-center py-6">Belum ada aktivitas.</p>`;
+        return;
+      }
+      const badgeColor = {
+        success: 'text-emerald-500',
+        warning: 'text-amber-500',
+        error: 'text-red-500',
+        info: 'text-purple-400'
+      };
+      container.innerHTML = appState.logs.map(l => `
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-0.5">
+            <span class="font-semibold uppercase ${badgeColor[l.type] || badgeColor.info}">${l.type}</span>
+            <span>${l.time}</span>
+          </div>
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed">${l.msg}</p>
+        </div>
+      `).join('');
+    }
+
+    function clearLogs() {
+      appState.logs = [];
+      saveState();
+      renderLogs();
+    }
+
+    // ---------- DASHBOARD METRIK & EXPORT/IMPORT ----------
+    function renderDashboard() {
+      const totals = appState.contents.reduce((acc, c) => {
+        const m = c.metrics || {};
+        acc.views += m.views || 0;
+        acc.reach += m.reach || 0;
+        acc.saves += m.saves || 0;
+        acc.shares += m.shares || 0;
+        acc.dm += m.dmTriggers || 0;
+        return acc;
+      }, { views: 0, reach: 0, saves: 0, shares: 0, dm: 0 });
+
+      const fmt = n => n.toLocaleString('id-ID');
+      const cards = [
+        { label: 'Total Views', val: fmt(totals.views), accent: 'text-purple-500' },
+        { label: 'Total Reach', val: fmt(totals.reach), accent: 'text-pink-500' },
+        { label: 'Total Saves', val: fmt(totals.saves), accent: 'text-orange-400' },
+        { label: 'Total Shares', val: fmt(totals.shares), accent: 'text-blue-400' },
+        { label: 'DM Triggers', val: fmt(totals.dm), accent: 'text-emerald-500' },
+      ];
+
+      document.getElementById('dashboardMetrics').innerHTML = cards.map(c => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">${c.label}</p>
+          <p class="text-2xl font-extrabold mt-1 ${c.accent}">${c.val}</p>
+        </div>
+      `).join('');
+
+      const tbody = document.getElementById('performanceTableBody');
+      tbody.innerHTML = appState.contents.map(c => {
+        const m = c.metrics || { views:0, reach:0, saves:0, shares:0, dmTriggers:0 };
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition" onclick="openEditor('${c.id}')">
+            <td class="px-5 py-3 font-semibold">${c.title}<div class="text-[10px] font-normal text-slate-400">${formatDateIndo(c.date)}</div></td>
+            <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${getFormatBadgeStyle(c.format)}">${c.format}</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${getStatusDot(c.status)}"></span>${c.status}</span></td>
+            <td class="px-4 py-3 text-right font-mono">${fmt(m.views)}</td>
+            <td class="px-4 py-3 text-right font-mono">${fmt(m.reach)}</td>
+            <td class="px-4 py-3 text-right font-mono">${fmt(m.saves)}</td>
+            <td class="px-4 py-3 text-right font-mono">${fmt(m.shares)}</td>
+            <td class="px-4 py-3 text-right font-mono">${fmt(m.dmTriggers)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `instaplan-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data JSON berhasil diunduh.', 'success');
+    }
+
+    function importJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || !Array.isArray(data.contents)) throw new Error('Format tidak valid');
+          appState = { ...appState, ...data };
+          saveState();
+          applyTheme();
+          renderCalendar();
+          renderInstagramPanel();
+          renderDashboard();
+          showToast('Data JSON berhasil diimpor!', 'success');
+        } catch (err) {
+          showToast('File JSON tidak valid.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState.contents = buildDemoContents();
+      appState.logs = [{ time: new Date().toLocaleTimeString('id-ID'), msg: 'Data di-reset ke demo awal.', type: 'info' }];
+      saveState();
+      renderCalendar();
+      renderInstagramPanel();
+      renderDashboard();
+      showToast('Data demo berhasil di-reset.', 'info');
+    }
+
+    // ---------- GENERATOR CAPTION SEO & HOOK (LOKAL) ----------
+    let generatorContextId = null;
+    let lastGeneratedHooks = [];
+    let generatorInitialized = false;
+
+    function ensureGeneratorInitialized() {
+      if (generatorInitialized) return;
+      generatorInitialized = true;
+      if (!document.getElementById('genTopic').value.trim()) {
+        document.getElementById('genTopic').value = 'Strategi Kalender Konten Instagram';
+        document.getElementById('genAudience').value = 'kreator & UMKM';
+        document.getElementById('genKeywords').value = 'kalender konten, reels instagram, tips konten';
+        document.getElementById('genCtaKeyword').value = 'TEMPLATE';
+      }
+      generateSeoContent(true);
+    }
+
+    function openGeneratorFromEditor() {
+      const id = document.getElementById('editId').value || null;
+      const title = document.getElementById('editTitle').value.trim();
+      const format = document.getElementById('editFormat').value;
+      const keyword = document.getElementById('editKeyword').value.trim();
+
+      generatorContextId = id;
+      if (title) document.getElementById('genTopic').value = title;
+      if (format) document.getElementById('genFormat').value = format;
+      if (keyword) document.getElementById('genCtaKeyword').value = keyword.toUpperCase();
+
+      const banner = document.getElementById('genActiveContextBanner');
+      if (title || id) {
+        document.getElementById('genActiveContextTitle').textContent = title || 'Konten yang sedang diedit';
+        banner.classList.remove('hidden');
+      }
+
+      closeEditor();
+      switchTab('generator');
+      generateSeoContent(true);
+    }
+
+    function clearGeneratorContext() {
+      generatorContextId = null;
+      document.getElementById('genActiveContextBanner').classList.add('hidden');
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function buildHashtags(rawKeywords, format, tone) {
+      const baseTags = rawKeywords
+        .split(',')
+        .map(k => k.trim().toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ''))
+        .filter(Boolean)
+        .map(k => '#' + k);
+
+      const formatTag = '#' + format.toLowerCase() + 'instagram';
+      const toneMap = {
+        'Edukasi': ['#belajarkonten', '#edukasiinstagram'],
+        'Storytelling': ['#ceritakreator', '#storytellingid'],
+        'Jualan/Affiliate': ['#rekomendasiproduk', '#tipsjualanonline'],
+        'Listicle': ['#tipspraktis', '#checklistkonten']
+      };
+      const extras = [formatTag, ...(toneMap[tone] || []), '#kontenkreatorindonesia', '#strategiinstagram'];
+      return [...new Set([...baseTags, ...extras])].slice(0, 8);
+    }
+
+    function generateSeoContent(isInitial) {
+      const topic = document.getElementById('genTopic').value.trim() || 'Strategi Konten Instagram';
+      const audience = document.getElementById('genAudience').value.trim() || 'kreator & pebisnis online';
+      const rawKeywords = document.getElementById('genKeywords').value.trim() || 'kalender konten, reels instagram';
+      const tone = document.getElementById('genTone').value;
+      const format = document.getElementById('genFormat').value;
+      const ctaKeyword = (document.getElementById('genCtaKeyword').value.trim() || 'MAU').toUpperCase();
+
+      const kwList = rawKeywords.split(',').map(k => k.trim()).filter(Boolean);
+      const primaryKw = kwList[0] || 'konten instagram';
+      const secondaryKw = kwList[1] || primaryKw;
+
+      // 3 Opsi Hook 3 Detik Pertama
+      const painHooks = [
+        `Masih bingung bikin ${primaryKw} padahal sudah rutin posting tiap hari? Ini masalah yang sering dialami ${audience}.`,
+        `Stop buang waktu bikin ${topic} tanpa alur! Kesalahan kecil ini bikin ${secondaryKw} sepi interaksi.`,
+        `Kenapa ${primaryKw} kamu susah naik? Ternyata 3 detik pertama ini kuncinya.`
+      ];
+      const curiosityHooks = [
+        `Nggak nyangka, cuma ubah 1 pola di ${topic}, hasil ${primaryKw} langsung beda drastis.`,
+        `Rahasia kecil soal ${secondaryKw} yang jarang dibahas buat ${audience}.`,
+        `Coba tebak: apa satu hal yang paling sering dilupakan waktu bikin ${format} tentang ${topic}?`
+      ];
+      const listicleHooks = [
+        `3 langkah simpel bikin ${topic} supaya ${primaryKw} lebih rapi dan konsisten.`,
+        `5 menit beresin ${secondaryKw} untuk ${audience}—nomor 2 paling ngaruh!`,
+        `3 rumus cepat ${format} untuk ${topic} yang wajib kamu simpan hari ini.`
+      ];
+
+      lastGeneratedHooks = [
+        { type: 'Masalah / Pain Point', badge: 'bg-red-500/15 text-red-500 border-red-500/30', text: pickRandom(painHooks) },
+        { type: 'Rasa Penasaran / Curiosity', badge: 'bg-purple-500/15 text-purple-500 border-purple-500/30', text: pickRandom(curiosityHooks) },
+        { type: 'Angka / Listicle', badge: 'bg-amber-500/15 text-amber-500 border-amber-500/30', text: pickRandom(listicleHooks) }
+      ];
+
+      const hooksEl = document.getElementById('genHooksContainer');
+      hooksEl.innerHTML = lastGeneratedHooks.map((h, idx) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded-full border text-[10px] font-semibold ${h.badge}">${h.type}</span>
+            <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">"${h.text}"</p>
+          </div>
+          <button type="button" onclick="useHookInScene1(${idx})" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold border border-pink-500/40 text-pink-600 dark:text-pink-400 bg-pink-500/10 hover:bg-pink-500/20 transition">
+            Pakai ke Scene 1
+          </button>
+        </div>
+      `).join('');
+
+      // Caption SEO Terstruktur (kata kunci di 2 baris awal sebelum ...more)
+      const openingLines = [
+        `${topic} untuk ${audience}: rahasia mengoptimalkan ${primaryKw} agar lebih mudah ditemukan.\nKalau kamu fokus ke ${secondaryKw}, pastikan struktur ini sudah ada di kontenmu.`,
+        `Lagi cari cara praktis soal ${primaryKw} di ${format}? Simak ringkasan ${topic} ini.\nKhusus buat ${audience} yang ingin hasil lebih rapi tanpa ribet.`,
+        `Banyak ${audience} belum sadar pentingnya ${primaryKw} sejak awal ${topic}.\nDengan alur ${secondaryKw} yang tepat, performa akun bisa jauh lebih konsisten.`
+      ];
+
+      const bodyByTone = {
+        'Edukasi': [
+          `• Mulai dari 1 masalah utama yang benar-benar dirasakan audiens\n• Susun isi secara singkat dan mudah di-scan\n• Tutup dengan ajakan bertindak yang jelas agar engagement naik`,
+          `• Riset kata kunci utama untuk 2 baris pertama caption\n• Pecah materi jadi 3 poin inti supaya enak dibaca\n• Arahkan audiens ke langkah berikutnya lewat komentar`
+        ],
+        'Storytelling': [
+          `• Awalnya aku juga sering bingung mulai dari mana saat bikin ${topic}\n• Setelah mencoba merapikan ${primaryKw}, proses produksi jadi 2x lebih cepat\n• Hasilnya, audiens jauh lebih paham dan aktif merespons di kolom komentar`,
+          `• Dulu bikin konten selalu mepet deadline dan tanpa arah\n• Sekarang semua dimulai dari alur ${secondaryKw} yang sederhana\n• Konsistensi ternyata jauh lebih ringan kalau sistemnya jelas`
+        ],
+        'Jualan/Affiliate': [
+          `• Solusi praktis buat kamu yang tidak mau buang waktu di tahap persiapan\n• Sudah terstruktur sehingga tinggal sesuaikan dengan kebutuhan ${audience}\n• Cocok banget untuk langsung dipraktikkan hari ini`,
+          `• Menghemat waktu produksi dan bikin pesan produk lebih tajam\n• Fokus pada manfaat nyata yang langsung terasa oleh ${audience}\n• Sudah banyak dipakai sebagai pegangan harian`
+        ],
+        'Listicle': [
+          `1. Tentukan 1 fokus utama tentang ${primaryKw}\n2. Buat visual pembuka yang kontras di 3 detik pertama\n3. Tutup dengan CTA spesifik agar audiens langsung berinteraksi`,
+          `1. Simpan kata kunci ${secondaryKw} di awal caption\n2. Gunakan kalimat pendek agar nyaman dibaca di layar HP\n3. Minta audiens komen kata kunci untuk dapat detail lengkap`
+        ]
+      };
+
+      const ctaLines = [
+        `💬 Komen "${ctaKeyword}" biar aku kirim panduannya langsung via DM!`,
+        `📩 Mau versi lengkapnya? Komen "${ctaKeyword}" sekarang, nanti otomatis masuk ke DM kamu.`,
+        `📌 Simpan dulu biar nggak hilang, lalu komen "${ctaKeyword}" untuk akses cepat via DM.`
+      ];
+
+      const hashtags = buildHashtags(rawKeywords, format, tone);
+      const caption = `${pickRandom(openingLines)}\n\n${pickRandom(bodyByTone[tone] || bodyByTone['Edukasi'])}\n\n${pickRandom(ctaLines)}\n\n${hashtags.join(' ')}`;
+
+      const outputEl = document.getElementById('genCaptionOutput');
+      outputEl.value = caption;
+      document.getElementById('genCharCount').textContent = `${caption.length} karakter`;
+      document.getElementById('genHashtagPreview').textContent = hashtags.join(' ');
+
+      if (!isInitial) {
+        showToast('Variasi caption & hook baru berhasil dibuat!', 'info');
+      }
+    }
+
+    function useHookInScene1(hookIndex) {
+      const hook = lastGeneratedHooks[hookIndex];
+      if (!hook) return;
+      if (generatorContextId) {
+        const item = appState.contents.find(c => c.id === generatorContextId);
+        if (item) {
+          if (!item.scenes || item.scenes.length === 0) {
+            item.scenes = [{ id: 'sc-' + Date.now(), duration: '3 dtk', visual: '', overlay: hook.text, audio: 'Hook 3 detik pertama' }];
+          } else {
+            item.scenes[0].overlay = hook.text;
+          }
+          saveState();
+          openEditor(item.id);
+          showToast('Hook diterapkan ke Scene 1!', 'success');
+          return;
+        }
+      }
+      // Jika belum terhubung ke konten tertentu, buka editor konten baru dengan hook di Scene 1
+      openEditor(null);
+      draftScenes[0].overlay = hook.text;
+      draftScenes[0].audio = 'Hook 3 detik pertama';
+      renderScenes();
+      showToast('Hook dimasukkan ke Scene 1 konten baru!', 'success');
+    }
+
+    function applyGeneratorToStoryboard() {
+      const caption = document.getElementById('genCaptionOutput').value.trim();
+      const keyword = document.getElementById('genCtaKeyword').value.trim().toUpperCase();
+      const topic = document.getElementById('genTopic').value.trim();
+      const format = document.getElementById('genFormat').value;
+
+      if (!caption) {
+        showToast('Generate caption terlebih dahulu.', 'warning');
+        return;
+      }
+
+      if (generatorContextId) {
+        const item = appState.contents.find(c => c.id === generatorContextId);
+        if (item) {
+          item.caption = caption;
+          if (keyword) item.keyword = keyword;
+          if (lastGeneratedHooks[0] && item.scenes && item.scenes.length > 0 && !item.scenes[0].overlay) {
+            item.scenes[0].overlay = lastGeneratedHooks[0].text;
+          }
+          saveState();
+          openEditor(item.id);
+          showToast('Caption & CTA diterapkan ke Storyboard!', 'success');
+          return;
+        }
+      }
+
+      // Buka editor baru dengan hasil generator
+      openEditor(null);
+      if (topic) document.getElementById('editTitle').value = topic;
+      document.getElementById('editFormat').value = format;
+      document.getElementById('editCaption').value = caption;
+      document.getElementById('editKeyword').value = keyword;
+      if (lastGeneratedHooks[0] && draftScenes.length > 0) {
+        draftScenes[0].overlay = lastGeneratedHooks[0].text;
+        renderScenes();
+      }
+      showToast('Hasil generator diterapkan ke form konten baru!', 'success');
+    }
+
+    function copyGeneratedCaption() {
+      const el = document.getElementById('genCaptionOutput');
+      if (!el.value.trim()) {
+        showToast('Belum ada caption untuk disalin.', 'warning');
+        return;
+      }
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Tersalin!', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin, silakan salin manual.', 'error');
+      }
+    }
+
+    // ---------- INISIALISASI ----------
+    window.onload = function () {
+      loadState();
+      renderInstagramPanel();
+      setCalendarView(appState.calendarView);
+      renderDashboard();
+      const capOut = document.getElementById('genCaptionOutput');
+      if (capOut) {
+        capOut.addEventListener('input', () => {
+          document.getElementById('genCharCount').textContent = `${capOut.value.length} karakter`;
+        });
+      }
+    };
+  </script>
+</body>
+</html>
