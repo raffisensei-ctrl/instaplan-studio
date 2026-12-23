@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Plain static site: one self-contained HTML file, no framework or package manager.
+# The build copies that file to dist/index.html so it is served at "/".
+# If the HTML file is renamed, update its name here too.
+[build]
+  command = "mkdir -p dist && cp 'content_planner_storyboard_kalender_instagram (1).html' dist/index.html"
+  publish = "dist"
